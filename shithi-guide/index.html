@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>শিতি এন্টারপ্রাইজ — প্রতিদিনের সহজ গাইড (mCoreX Cloud)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 14mm 13mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Hind Siliguri', 'Nirmala UI', 'Vrinda', sans-serif;
+    color: #1E293B;
+    background: #FFFFFF;
+    font-size: 10.6pt;
+    line-height: 1.52;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Header Banner */
+  .hero {
+    background: linear-gradient(135deg, #0B4F8A 0%, #1677C2 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.32);
+    color: #FFFFFF;
+    font-size: 8.8pt;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+  }
+  .hero h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .hero p {
+    font-size: 10.2pt;
+    color: #E2F1FF;
+    line-height: 1.45;
+  }
+
+  /* Page Mini Header (Pages 2-4) */
+  .page-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 6px;
+    margin-bottom: 13px;
+  }
+  .page-top .brand {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #0B4F8A;
+  }
+  .page-top .pg-tag {
+    font-size: 8.8pt;
+    font-weight: 600;
+    color: #64748B;
+    background: #F1F5F9;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  /* Good News Strip */
+  .ready-box {
+    background: #ECFDF5;
+    border: 1.5px solid #A7F3D0;
+    border-left: 5px solid #059669;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 10.2pt;
+    color: #065F46;
+  }
+  .ready-box strong {
+    color: #047857;
+  }
+
+  /* Section Headings */
+  .sec-title {
+    font-size: 12.8pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 9px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #0B4F8A;
+    color: #FFFFFF;
+    font-size: 10.5pt;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 5-Step Daily Flow Strip */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .flow-card {
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-top: 4px solid #1677C2;
+    border-radius: 10px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+  .flow-card.green { border-top-color: #059669; }
+  .flow-card.amber { border-top-color: #D97706; }
+  .flow-card.purple { border-top-color: #7C3AED; }
+  .flow-card.teal { border-top-color: #0D9488; }
+  .flow-step {
+    display: inline-block;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #1677C2;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+  .flow-card.green .flow-step { background: #059669; }
+  .flow-card.amber .flow-step { background: #D97706; }
+  .flow-card.purple .flow-step { background: #7C3AED; }
+  .flow-card.teal .flow-step { background: #0D9488; }
+  .flow-card h3 {
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 3px;
+    line-height: 1.25;
+  }
+  .flow-card p {
+    font-size: 8.4pt;
+    color: #475569;
+    line-height: 1.32;
+  }
+
+  /* Task Cards */
+  .task-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 13px;
+    break-inside: avoid;
+  }
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .task-head-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .step-pill {
+    background: #0B4F8A;
+    color: #FFFFFF;
+    font-size: 9pt;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .step-pill.green { background: #059669; }
+  .step-pill.amber { background: #D97706; }
+  .step-pill.purple { background: #6D28D9; }
+  .step-pill.teal { background: #0F766E; }
+  .task-title {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .when-tag {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #475569;
+    background: #F1F5F9;
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+
+  /* Path Bar */
+  .path-bar {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 9.4pt;
+    color: #1E40AF;
+    margin-bottom: 9px;
+    font-weight: 600;
+  }
+
+  /* Numbered Steps List */
+  ol.steps {
+    padding-left: 20px;
+    margin: 0;
+  }
+  ol.steps li {
+    margin-bottom: 5px;
+    padding-left: 2px;
+  }
+  ol.steps li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* UI Button Pill */
+  .btn-ui {
+    display: inline-block;
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: #0F172A;
+    font-family: 'Segoe UI', 'Hind Siliguri', sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    padding: 0px 7px;
+    border-radius: 5px;
+    vertical-align: baseline;
+  }
+  .btn-ui.primary {
+    background: #DBEAFE;
+    border-color: #93C5FD;
+    color: #1D4ED8;
+  }
+  .btn-ui.success {
+    background: #D1FAE5;
+    border-color: #6EE7B7;
+    color: #047857;
+  }
+
+  /* Tip Note */
+  .tip {
+    margin-top: 8px;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 9.4pt;
+    color: #78350F;
+  }
+  .tip strong {
+    color: #92400E;
+  }
+
+  /* Two Column Box */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-top: 8px;
+  }
+  .mini-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .mini-box h4 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0B4F8A;
+    margin-bottom: 4px;
+  }
+  .mini-box ul {
+    padding-left: 16px;
+    font-size: 9.4pt;
+    color: #334155;
+  }
+  .mini-box li {
+    margin-bottom: 3px;
+  }
+
+  /* Reports Table */
+  table.simple-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 7px;
+    font-size: 9.6pt;
+  }
+  table.simple-tbl th {
+    background: #F1F5F9;
+    color: #0F172A;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #CBD5E1;
+    font-weight: 700;
+  }
+  table.simple-tbl td {
+    padding: 7px 10px;
+    border: 1px solid #E2E8F0;
+    vertical-align: top;
+  }
+
+  /* Checklist Box */
+  .checklist {
+    background: #F0FDF4;
+    border: 1.5px solid #86EFAC;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-top: 10px;
+  }
+  .checklist h3 {
+    font-size: 11.4pt;
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 6px;
+    font-size: 9.9pt;
+    color: #14532D;
+  }
+  .check-item:last-child {
+    margin-bottom: 0;
+  }
+  .chk-box {
+    width: 15px;
+    height: 15px;
+    border: 2px solid #16A34A;
+    border-radius: 4px;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* Footer Support */
+  .support-foot {
+    margin-top: 12px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.2pt;
+    color: #475569;
+  }
+  .support-foot strong {
+    color: #0B4F8A;
+  }
+
+  /* Web & Mobile Responsive Enhancements (GitHub Pages) */
+  @media screen {
+    body {
+      background: #F1F5F9;
+      padding: 18px 12px 40px 12px;
+    }
+    .web-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .page {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid #E2E8F0;
+    }
+    .web-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .web-topbar span {
+      font-size: 9.8pt;
+      color: #475569;
+      font-weight: 600;
+    }
+    .print-btn {
+      background: #0B4F8A;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: inherit;
+      font-size: 9.5pt;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(11,79,138,0.22);
+    }
+    .print-btn:hover { background: #1677C2; }
+  }
+  @media print {
+    .web-topbar { display: none !important; }
+    .web-shell { max-width: none; }
+    .page { box-shadow: none; border: none; padding: 0; margin: 0; border-radius: 0; }
+  }
+  @media screen and (max-width: 680px) {
+    body { padding: 10px 8px 32px 8px; font-size: 10.5pt; }
+    .page { padding: 14px 13px; border-radius: 12px; }
+    .hero { padding: 15px 14px; }
+    .hero h1 { font-size: 15.5pt; }
+    .flow-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .task-head { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .support-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="web-shell">
+  <div class="web-topbar">
+    <span>শিতি এন্টারপ্রাইজ · পোলার আইসক্রিম — প্রতিদিনের গাইড</span>
+    <button class="print-btn" onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button>
+  </div>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+  <div class="hero">
+    <div class="hero-badge">mCoreX Cloud · ডিস্ট্রিবিউটর মডিউল · সহজ ব্যবহার গাইড</div>
+    <h1>শিতি এন্টারপ্রাইজ — প্রতিদিনের সহজ গাইড</h1>
+    <p>পোলার আইসক্রিম ডিস্ট্রিবিউশন · প্রতিদিনের মাল তোলা, অর্ডার আপলোড, ভ্যান হিসাব ও বাকি আদায়ের সবচেয়ে সহজ ধাপসমূহ</p>
+  </div>
+
+  <div class="ready-box">
+    <strong>ভালো খবর:</strong> আপনার দোকান, প্রোডাক্ট, দাম, রুট, ভ্যান, DSR ও সেটিংস—<strong>সবকিছু আগে থেকেই সেটআপ করে দেওয়া আছে।</strong> প্রতিদিন আপনাকে শুধু পোলার থেকে ডেটা নিয়ে নিচের সহজ ধাপগুলো বসাতে হবে—বাকি সব হিসাব সফটওয়্যার নিজেই করে দেবে।
+  </div>
+
+  <div class="sec-title">
+    <span class="sec-num">★</span>
+    <span>১ নজরে সারাদিনের কাজ (মাত্র ৫টি সহজ ধাপ)</span>
+  </div>
+
+  <div class="flow-grid">
+    <div class="flow-card">
+      <div class="flow-step">ধাপ ১</div>
+      <h3>পোলার মাল এলে</h3>
+      <p>গোডাউনে নতুন বা ফ্রি মাল উঠিয়ে রাখা</p>
+    </div>
+    <div class="flow-card teal">
+      <div class="flow-step">ধাপ ২</div>
+      <h3>অর্ডার ও লোড</h3>
+      <p>পোলার ফাইল আপলোড ও ভ্যানে মাল লোড</p>
+    </div>
+    <div class="flow-card amber">
+      <div class="flow-step">ধাপ ৩</div>
+      <h3>বিকেলে ফেরত</h3>
+      <p>ভ্যান ফিরলে ফেরত ও নষ্ট মাল বসানো</p>
+    </div>
+    <div class="flow-card purple">
+      <div class="flow-step">ধাপ ৪</div>
+      <h3>দোকানের ক্যাশ</h3>
+      <p>কে কত নগদ ও বাকি দিল এন্ট্রি করা</p>
+    </div>
+    <div class="flow-card green">
+      <div class="flow-step">ধাপ ৫</div>
+      <h3>হিসাব ক্লোজ</h3>
+      <p>খরচ ও ক্যাশ গুনে দিন বন্ধ করা</p>
+    </div>
+  </div>
+
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill">শুরু</span>
+        <span class="task-title">কীভাবে ঢুকবেন এবং আজকের স্ক্রিন দেখবেন</span>
+      </div>
+      <span class="when-tag">প্রতিদিন সকালে</span>
+    </div>
+    <div class="path-bar">বাম মেনু → Distributor → Today</div>
+    <ol class="steps">
+      <li>ব্রাউজারে <strong>mCoreX Cloud</strong> ওপেন করে আপনার ইউজারনেম ও পাসওয়ার্ড দিয়ে <strong>Login</strong> করুন।</li>
+      <li>বাম পাশের মেনু থেকে <span class="btn-ui">Distributor</span> → <span class="btn-ui primary">Today</span> ক্লিক করুন।</li>
+      <li>এই এক পেজেই আপনি আজকের পুরো অবস্থা দেখতে পাবেন:
+        <div class="two-col">
+          <div class="mini-box">
+            <h4>উপরের ৪টি হিসাব কার্ড</h4>
+            <ul>
+              <li><strong>Today's sales</strong> — আজ মোট কত টাকার বিক্রি হলো</li>
+              <li><strong>Cash received</strong> — আজ মোট কত টাকা নগদ এলো</li>
+              <li><strong>New credit</strong> — আজ দোকানে নতুন বাকি কত</li>
+              <li><strong>Credit collections</strong> — আগের বাকি আদায় কত</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h4>নিচের ভ্যান কার্ডগুলো</h4>
+            <ul>
+              <li>প্রতিটি ভ্যান কোন ধাপে আছে তা ৪ ধাপে দেখায়: <strong>Load-out → Delivery → Settlement → Closed</strong></li>
+              <li>যে ভ্যানের কাজ করবেন, তার নামের ওপর বা পাশের বাটনে ক্লিক করলেই সরাসরি ওই ভ্যানে ঢুকে যাবেন।</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <div class="tip">
+      <strong>সহজ নিয়ম:</strong> প্রতিদিনের ৯৫% কাজই হবে বাম মেনুর মাত্র ৪টি জায়গায় — <span class="btn-ui">Today</span>, <span class="btn-ui">Van day</span>, <span class="btn-ui">Outstanding</span>, এবং <span class="btn-ui">Reports</span>। <span class="btn-ui">Setup</span> মেনুতে প্রতিদিন ঢোকার কোনো দরকার নেই।
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page">
+  <div class="page-top">
+    <span class="brand">শিতি এন্টারপ্রাইজ · পোলার আইসক্রিম (mCoreX Cloud)</span>
+    <span class="pg-tag">পেজ ২ / ৪ · সকালের কাজ</span>
+  </div>
+
+  <!-- Task 1: Polar Stock In -->
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill">ধাপ ১</span>
+        <span class="task-title">পোলার থেকে গোডাউনে নতুন মাল এলে এন্ট্রি</span>
+      </div>
+      <span class="when-tag">যেদিন পোলারের গাড়ি আসে</span>
+    </div>
+    <div class="path-bar">বাম মেনু → Distributor → Reports → Stock movement → + Receive stock</div>
+    <ol class="steps">
+      <li>পোলার কোম্পানি থেকে গোডাউনে মাল ঢুকলে <span class="btn-ui">Reports</span> → <span class="btn-ui">Stock movement</span> খুলুন।</li>
+      <li>উপরের <span class="btn-ui primary">+ Receive stock</span> বাটনে ক্লিক করুন।</li>
+      <li>পোলার চালান দেখে তারিখ, চালান নম্বর (ইচ্ছামতো) এবং প্রতিটি প্রোডাক্ট কত কার্টন এলো বসান।</li>
+      <li>কেনা মাল হলে স্বাভাবিক <strong>Purchase / Stock in</strong>, আর কোম্পানির ফ্রি মাল হলে <strong>Free goods</strong> সিলেক্ট করে <span class="btn-ui primary">Save</span> দিন।</li>
+    </ol>
+    <div class="tip">
+      <strong>সুবিধা:</strong> এখানে এন্ট্রি দিলেই গোডাউনের স্টক সাথে সাথে বেড়ে যাবে—সকালে ভ্যান লোড দেওয়ার সময় সঠিক মজুদ দেখাবে।
+    </div>
+  </div>
+
+  <!-- Task 2: Polar Order File Upload -->
+  <div class="task-card" style="padding: 11px 15px; margin-bottom: 10px;">
+    <div class="task-head" style="margin-bottom: 6px; padding-bottom: 5px;">
+      <div class="task-head-left">
+        <span class="step-pill teal">ধাপ ২</span>
+        <span class="task-title">পোলার পোর্টাল থেকে অর্ডার Excel নামানো ও আপলোড</span>
+      </div>
+      <span class="when-tag">প্রতিদিন সকালে (বা আগের রাতে)</span>
+    </div>
+    <div class="two-col" style="margin-top: 4px; gap: 10px;">
+      <div class="mini-box" style="background: #F0F9FF; border-color: #BAE6FD; padding: 9px 11px;">
+        <h4 style="color: #0369A1;">ক) পোলার পোর্টাল থেকে Excel নামানো</h4>
+        <ol class="steps" style="font-size: 9.3pt; padding-left: 17px;">
+          <li>আপনার <strong>Polar Portal</strong>-এ লগইন করুন।</li>
+          <li>মেনু থেকে <span class="btn-ui">Sales Order</span> → <span class="btn-ui primary">Mobile Sales Order</span> <em>(অথবা <span class="btn-ui">Others Sales Order</span>)</em> খুলুন।</li>
+          <li>আজকের অর্ডারের তারিখ (Order Date) দেখে তালিকার উপরের <span class="btn-ui success">Excel</span> বাটনে ক্লিক করুন।</li>
+          <li>কম্পিউটারের <strong>Downloads</strong> ফোল্ডারে <strong>Mobile Sales Order.xlsx</strong> ফাইলটি নেমে যাবে।</li>
+        </ol>
+      </div>
+      <div class="mini-box" style="background: #F8FAFC; border-color: #CBD5E1; padding: 9px 11px;">
+        <h4 style="color: #0B4F8A;">খ) mCoreX Cloud-এ আপলোড করা</h4>
+        <ol class="steps" style="font-size: 9.3pt; padding-left: 17px;">
+          <li><span class="btn-ui">Distributor</span> → <span class="btn-ui">Today</span> → উপরে <span class="btn-ui primary">↑ Order file</span> ক্লিক করুন।</li>
+          <li><strong>Order source</strong>-এ সেভ করা <span class="btn-ui">Polar Mobile Orders</span> সিলেক্ট করুন।</li>
+          <li><strong>Downloads</strong> থেকে <strong>Mobile Sales Order.xlsx</strong> ফাইলটি সরাসরি আপলোড করে <span class="btn-ui">Preview</span> দেখুন।</li>
+          <li>সব ভ্যান ও কার্টন ঠিক থাকলে <span class="btn-ui primary">Import</span> দিন—সব অর্ডার অটো ভ্যানে বসে যাবে!</li>
+        </ol>
+      </div>
+    </div>
+    <div class="tip" style="margin-top: 7px; padding: 6px 10px; font-size: 9.1pt;">
+      <strong>গুরুত্বপূর্ণ টিপ:</strong> পোলার থেকে নামানো <strong>Mobile Sales Order.xlsx</strong> ফাইলটি খুলে কোনো কলাম এডিট বা কাটাকাটি করার দরকার নেই—হুবহু যেভাবে নেমেছে সেভাবেই আপলোড করবেন। (সিস্টেম নিজেই <strong>SPA ID</strong>, <strong>Sold By</strong> ও <strong>CONF</strong> কলাম চিনে নেবে!)
+    </div>
+  </div>
+
+  <!-- Task 3: Morning Load Sheet -->
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill teal">ধাপ ২.৫</span>
+        <span class="task-title">সকালে ভ্যানে মাল লোড দেওয়া (Load sheet)</span>
+      </div>
+      <span class="when-tag">ভ্যান বের হওয়ার আগে</span>
+    </div>
+    <div class="path-bar">Today → ভ্যান কার্ডে ক্লিক (অথবা Van day → Load sheet)</div>
+    <ol class="steps">
+      <li>উপরে যে ভ্যানে মাল উঠছে (যেমন <strong>Van 1</strong>) সেটি সিলেক্ট করুন এবং <span class="btn-ui primary">Load sheet</span> ট্যাবে থাকুন।</li>
+      <li><span class="btn-ui">Issued</span> কলামে প্রতিটি প্রোডাক্ট কত কার্টন ভ্যানে উঠলো বসান।
+        <br/><em>(অর্ডার ফাইল আপলোড করা থাকলে <span class="btn-ui">Fill load-out ▾</span> → <strong>From orders</strong> ক্লিক করলে অর্ডার অনুযায়ী সংখ্যা অটো বসে যাবে; চাইলে হাত দিয়ে কম-বেশি করতে পারবেন।)</em>
+      </li>
+      <li>সব বসানো হলে <span class="btn-ui primary">Save</span> ক্লিক করুন। গোডাউন থেকে ওই কার্টনগুলো অটো কমে যাবে।</li>
+      <li>কোনো ভ্যান দুপুরে ২য় ট্রিপ নিলে উপরের <span class="btn-ui">Trip 2</span> ট্যাবে গিয়ে শুধু ২য় ট্রিপের কার্টন বসিয়ে সেভ করুন।</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page">
+  <div class="page-top">
+    <span class="brand">শিতি এন্টারপ্রাইজ · পোলার আইসক্রিম (mCoreX Cloud)</span>
+    <span class="pg-tag">পেজ ৩ / ৪ · বিকেলের কাজ ও ভ্যান ক্লোজ</span>
+  </div>
+
+  <!-- Task 4: Evening Returns & Damage -->
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill amber">ধাপ ৩</span>
+        <span class="task-title">বিকেলে ভ্যান ফিরলে ফেরত ও ড্যামেজ এন্ট্রি</span>
+      </div>
+      <span class="when-tag">ভ্যান গোডাউনে ফেরার পর</span>
+    </div>
+    <div class="path-bar">Van day → Load sheet (একই ভ্যান ও ট্রিপ)</div>
+    <ol class="steps">
+      <li>ভ্যান ফিরে এলে ওই ভ্যানের <span class="btn-ui">Load sheet</span> খুলুন।</li>
+      <li>যে ভালো মাল বিক্রি না হয়ে ফিরে এসেছে তা <span class="btn-ui">Returns</span> ঘরে (কার্টন ও খুচরা পিস) বসান।</li>
+      <li>ভ্যানে কোনো মাল নষ্ট/গলে গেলে তা <span class="btn-ui">Van damage</span> ঘরে বসান।</li>
+      <li><span class="btn-ui primary">Save</span> ক্লিক করুন। সিস্টেম সাথে সাথেই <strong>মোট কত বিক্রি (Sold)</strong> হলো এবং <strong>মোট টাকার অঙ্ক</strong> বের করে দেবে এবং ভালো ফেরত মাল আবার গোডাউনে যোগ করে দেবে।</li>
+    </ol>
+  </div>
+
+  <!-- Task 5: Outlets Memo & Cash -->
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill purple">ধাপ ৪</span>
+        <span class="task-title">দোকানের মেমো ও ক্যাশ এন্ট্রি (Outlets)</span>
+      </div>
+      <span class="when-tag">DSR মেমো জমা দেওয়ার পর</span>
+    </div>
+    <div class="path-bar">Van day → Outlets (Invoices &amp; payments)</div>
+    <ol class="steps">
+      <li><span class="btn-ui primary">Outlets</span> ট্যাবে ক্লিক করুন। অর্ডার ফাইলের সব দোকানের নাম ও বিল এখানে সাজানো থাকবে। <em>(অর্ডার ছাড়া নতুন কোনো দোকানে বিক্রি হলে <span class="btn-ui">+ Add outlet</span> দিয়ে যোগ করুন।)</em></li>
+      <li><strong>আগে ব্যতিক্রম দোকানগুলো বসান:</strong> যে দোকানে মাল ফেরত (<span class="btn-ui">Returns</span>), দোকানের ড্যামেজ (<span class="btn-ui">Damage</span>) বা আংশিক ক্যাশ/বাকি (<span class="btn-ui">Cash received</span>) হয়েছে, শুধু সেই কয়েকটি দোকানের সংখ্যা বসান।</li>
+      <li><strong>বাকি সব ফুল-ক্যাশ দোকান ১ ক্লিকে:</strong> যারা পুরো টাকা নগদ দিয়েছে, তাদের সবার জন্য উপরের <span class="btn-ui success">Rest = full cash</span> (বা দোকানের পাশে <span class="btn-ui success">Full</span>) ক্লিক করলেই একসাথে সবার নগদ বসে যাবে!</li>
+      <li>সব বসানো হলে উপরের <strong>Vs. load sheet</strong> বক্সে দেখুন লোড শিট আর দোকানের মেমোর মোট টাকা মিলে গেছে কি না।</li>
+    </ol>
+  </div>
+
+  <!-- Task 6: Settlement & Close Van Day -->
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill green">ধাপ ৫</span>
+        <span class="task-title">হিসাব মেলানো ও ভ্যান বন্ধ করা (Settlement)</span>
+      </div>
+      <span class="when-tag">প্রতিটি ভ্যানের শেষ কাজ</span>
+    </div>
+    <div class="path-bar">Van day → Settlement (অথবা নিচে Next: Settlement →)</div>
+    <ol class="steps">
+      <li><span class="btn-ui primary">Settlement</span> ট্যাবে গেলে সিস্টেম নিজেই পুরো হিসাব দেখিয়ে দেবে: মোট বিক্রি − ছাড় − ড্যামেজ − নতুন বাকি + আগের বাকি আদায় − ভ্যান খরচ = <strong>DSR-এর হাতে থাকার কথা কত টাকা</strong>।</li>
+      <li><strong>ভ্যানের খরচ (যদি থাকে):</strong> <span class="btn-ui">Van expenses</span>-এ তেল, বরফ, টিফিন ইত্যাদি খরচ থাকলে লিখে <span class="btn-ui">+ Add</span> দিন।</li>
+      <li><strong>নগদ টাকা গুনে বসান:</strong> DSR আপনার হাতে আসল যত টাকা দিয়েছে তা ক্যাশ ঘরে বসান। <em>(যদি টাকা কম দেয়, সিস্টেম অটোমেটিক ওই টাকা <strong>Shortage (ঘাটতি)</strong> হিসেবে ওই DSR-এর নামে লিখে রাখবে।)</em></li>
+      <li>সব দেখে নিয়ে নিচের <span class="btn-ui success">Close van day</span> বাটনে ক্লিক করুন। ওই ভ্যানের আজকের হিসাব লক হয়ে যাবে!</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="page">
+  <div class="page-top">
+    <span class="brand">শিতি এন্টারপ্রাইজ · পোলার আইসক্রিম (mCoreX Cloud)</span>
+    <span class="pg-tag">পেজ ৪ / ৪ · বাকি আদায়, রিপোর্ট ও দৈনিক চেকলিস্ট</span>
+  </div>
+
+  <!-- Task 7: Outstanding Collections -->
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill purple">বাকি</span>
+        <span class="task-title">দোকানের আগের বাকি টাকা আদায় ও হিসাব দেখা</span>
+      </div>
+      <span class="when-tag">যেকোনো সময় বাকি টাকা এলে</span>
+    </div>
+    <div class="path-bar">বাম মেনু → Distributor → Outstanding</div>
+    <ol class="steps">
+      <li><span class="btn-ui primary">Outstanding</span> পেজে গেলে এক নজরে দেখতে পাবেন <strong>মোট বাজারে কত টাকা পাওনা</strong>, কার টাকা কত দিন ধরে আটকে আছে।</li>
+      <li>কোনো দোকান আগের বাকি টাকা দিলে সেই দোকানের ডানপাশে <span class="btn-ui success">Collect</span> বাটনে ক্লিক করুন।</li>
+      <li>কত টাকা দিল এবং কীভাবে দিল (<strong>Cash / bKash / Nagad / Bank</strong>) সিলেক্ট করে <span class="btn-ui primary">Save</span> দিন—দোকানের বাকি সাথে সাথে কমে যাবে।</li>
+      <li>দোকানের নামের ওপর ক্লিক করে যেকোনো সময় <strong>Statement প্রিন্ট</strong> করতে পারবেন, অথবা দোকানদার যেদিন টাকা দেবে বলবে তা <span class="btn-ui">+ Promise to pay</span>-তে লিখে রাখতে পারবেন।</li>
+    </ol>
+  </div>
+
+  <!-- Task 8: Essential Daily Reports -->
+  <div class="task-card">
+    <div class="task-head">
+      <div class="task-head-left">
+        <span class="step-pill">রিপোর্ট</span>
+        <span class="task-title">প্রতিদিন দেখার জন্য সবচেয়ে দরকারি ৪টি রিপোর্ট</span>
+      </div>
+      <span class="when-tag">দিনের শেষে বা সপ্তাহান্তে</span>
+    </div>
+    <div class="path-bar">বাম মেনু → Distributor → Reports</div>
+    <table class="simple-tbl">
+      <thead>
+        <tr>
+          <th style="width: 28%;">রিপোর্টের নাম</th>
+          <th>এখানে কী দেখতে পাবেন</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sales</strong></td>
+          <td>আজ, এই সপ্তাহ বা এই মাসে মোট কত কার্টন ও কত টাকার বিক্রি হলো (ভ্যান ও প্রোডাক্ট অনুযায়ী)।</td>
+        </tr>
+        <tr>
+          <td><strong>Stock movement</strong></td>
+          <td>গোডাউনে সকালে কত ছিল + কত এলো − কত বিক্রি/নষ্ট হলো = এখন কত কার্টন মজুদ আছে।</td>
+        </tr>
+        <tr>
+          <td><strong>Remittance</strong></td>
+          <td>সব ভ্যান ও বাকি আদায় মিলিয়ে মোট কত টাকা Cash / bKash / Nagad / Bank-এ জমা হলো।</td>
+        </tr>
+        <tr>
+          <td><strong>Damages &amp; claims</strong></td>
+          <td>মোট কত টাকার ড্যামেজ হয়েছে এবং পোলার কোম্পানির কাছে কত টাকা ক্লেইম পাওনা আছে।</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 1-Minute Daily Checklist -->
+  <div class="checklist">
+    <h3>প্রতিদিনের ৫-লাইনের কুইক চেকলিস্ট (ডেস্কে রাখার জন্য)</h3>
+    <div class="check-item"><div class="chk-box"></div><div><strong>পোলার গাড়ি এলে:</strong> <span class="btn-ui">Reports → Stock movement → + Receive stock</span> দিয়ে নতুন/ফ্রি মাল গোডাউনে তোলা হয়েছে।</div></div>
+    <div class="check-item"><div class="chk-box"></div><div><strong>অর্ডার ও সকালের লোড:</strong> <span class="btn-ui">Today → ↑ Order file</span> আপলোড করে <span class="btn-ui">Load sheet</span>-এ প্রতিটি ভ্যানের <span class="btn-ui">Issued</span> সেভ হয়েছে।</div></div>
+    <div class="check-item"><div class="chk-box"></div><div><strong>বিকেলের ফেরত:</strong> ভ্যান ফিরলে <span class="btn-ui">Load sheet</span>-এ <span class="btn-ui">Returns</span> ও <span class="btn-ui">Van damage</span> বসিয়ে সেভ করা হয়েছে।</div></div>
+    <div class="check-item"><div class="chk-box"></div><div><strong>দোকানের ক্যাশ ও বাকি আদায়:</strong> <span class="btn-ui">Outlets</span>-এ আজকের ক্যাশ এবং <span class="btn-ui">Outstanding → Collect</span>-এ আগের বাকি আদায় বসানো হয়েছে।</div></div>
+    <div class="check-item"><div class="chk-box"></div><div><strong>দিন বন্ধ:</strong> <span class="btn-ui">Settlement</span>-এ ভ্যান খরচ ও হাতে পাওয়া ক্যাশ মিলিয়ে <span class="btn-ui success">Close van day</span> ক্লিক করা হয়েছে।</div></div>
+  </div>
+
+  <div class="support-foot">
+    <div><strong>নোট:</strong> নতুন দোকান, নতুন প্রোডাক্ট বা দাম পরিবর্তনের দরকার হলে আমাদের সাপোর্ট টিমে জানালেই সাথে সাথে আপডেট করে দেওয়া হবে।</div>
+    <div style="text-align:right; white-space:nowrap; margin-left:12px;"><strong>MTech Bangladesh</strong><br/>mCoreX Cloud Support</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
